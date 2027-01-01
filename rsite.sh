@@ -21,7 +21,7 @@
 
 set -o pipefail
 
-RSITE_VERSION="1.5.1"
+RSITE_VERSION="1.5.2"
 RSITE_DIR="/etc/rsite"
 RSITE_STATE="${RSITE_DIR}/rsite.env"
 RSITE_BACKUP="${RSITE_DIR}/backup"
@@ -442,7 +442,7 @@ issue_cert() {
   info "签发证书: ${DOMAIN}（DNS-01，ECC，Let's Encrypt）——约需 1~2 分钟"
   ( unset CF_Zone_ID CF_Account_ID CF_Key CF_Email
     export CF_Token="$CF_TOKEN"
-    "$ACME" --issue --dns dns_cf -d "$DOMAIN" --keylength ec-256 --server letsencrypt "${force[@]}" ) || rc=$?
+    "$ACME" --issue --dns dns_cf -d "$DOMAIN" --keylength ec-384 --server letsencrypt "${force[@]}" ) || rc=$?
   if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
     err "证书签发失败（acme.sh 退出码 $rc），日志: /root/.acme.sh/acme.sh.log"
     msg "  常见原因：Token 没有该区域的 DNS 编辑权限 / Token 设置了 IP 筛选但未包含本机 IP"
